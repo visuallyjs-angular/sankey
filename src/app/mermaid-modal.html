@@ -1,0 +1,31 @@
+@if (open) {
+  <div class="vjs-mermaid-backdrop" (click)="open = false" (keydown.escape)="open = false">
+    <div class="vjs-mermaid-modal" role="dialog" aria-modal="true" aria-labelledby="mermaid-title" (click)="$event.stopPropagation()">
+      <div class="vjs-mermaid-header">
+        <h3 id="mermaid-title">Mermaid Sankey</h3>
+        <button class="vjs-mermaid-close" aria-label="Close" (click)="open = false">×</button>
+      </div>
+      <div class="vjs-mermaid-tabs">
+        <button class="vjs-mermaid-tab" [class.active]="!importing" (click)="importing = false; feedback = ''">Export</button>
+        <button class="vjs-mermaid-tab" [class.active]="importing" (click)="importing = true; feedback = ''">Import</button>
+      </div>
+      <div class="vjs-mermaid-body">
+        @if (!importing) {
+          <textarea class="vjs-mermaid-code" rows="16" readonly [value]="exported" aria-label="Mermaid export"></textarea>
+          <div class="vjs-mermaid-actions">
+            <button class="vjs-mermaid-btn" (click)="copy()">Copy Mermaid</button>
+            <button class="vjs-mermaid-btn vjs-mermaid-btn-primary" (click)="download()">Download .mmd</button>
+          </div>
+        } @else {
+          <textarea #code class="vjs-mermaid-code" rows="16" [value]="source" (input)="source = code.value; feedback = ''" aria-label="Mermaid input"></textarea>
+          <div class="vjs-mermaid-actions">
+            <input #file type="file" hidden accept=".mmd,.mermaid,.txt" (change)="load(file)"/>
+            <button class="vjs-mermaid-btn" (click)="file.click()">Load .mmd File</button>
+            <button class="vjs-mermaid-btn vjs-mermaid-btn-primary" (click)="apply()">Import to Canvas</button>
+          </div>
+        }
+        @if (feedback) { <div class="vjs-mermaid-feedback" role="status">{{feedback}}</div> }
+      </div>
+    </div>
+  </div>
+}
