@@ -8,3 +8,9 @@ https://visuallyjs.com/demonstrations/sankey
 
 ## Screenshot
 ![Sankey Screenshot](https://static.visuallyjs.com/img/app-card/sankey-2400.png)
+
+## Running locally
+
+Run `npm install` and `npm start` in this directory. Use `npm run build` for a production build.
+
+See the [implementation guide](ABOUT.md) for the data model and extension points.

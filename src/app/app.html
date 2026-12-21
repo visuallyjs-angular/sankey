@@ -1,11 +1,17 @@
-<div style="position: relative">
-  <div class="controls-panel">
-    <label class="pivot-label">Pivot:</label>
-    <select class="pivot-select" [value]="pivot()" (change)="onPivotChange($event)">
-      <option value="">No pivot</option>
-      <option value="transitMode">Transit Mode</option>
-      <option value="carrier">Carrier</option>
-    </select>
+@if (dataset(); as data) {
+  <div style="position: relative">
+    <div class="controls-panel">
+      <label class="pivot-label" for="pivot">Pivot</label>
+      <select #selector id="pivot" class="pivot-select" [value]="pivot" (change)="pivot = selector.value">
+        <option value="">No pivot</option>
+        <option value="transitMode">Transit Mode</option>
+        <option value="carrier">Carrier</option>
+      </select>
+      <button class="mermaid-trigger-btn" (click)="modal.show()">Mermaid</button>
+    </div>
+    <vjs-sankey-chart [jsonData]="data" [pivot]="pivot" [options]="options"/>
+    <mermaid-modal #modal [dataset]="data" (imported)="pivot = ''; dataset.set($event)"/>
   </div>
-  <vjs-sankey-chart url="/dataset.json" [pivot]="pivot()" [options]="options"/>
-</div>
+} @else if (failed()) {
+  <p role="alert">Unable to load the Sankey sample.</p>
+}
