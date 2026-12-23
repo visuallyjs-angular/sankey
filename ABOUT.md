@@ -8,6 +8,8 @@ ready: true
 
 Visualise shipment volumes with an interactive Sankey chart featuring dynamic pivoting by carrier or transit mode, colour-coded flows, proportional link widths, interactive tooltips and Mermaid import/export. The same approach can be applied to energy distribution, financial flows, resource allocation and other flow-based datasets.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 `App` owns a dataset signal, a load-failure signal and the selected pivot. The chart and [Mermaid dialog](src/app/mermaid-modal.ts) receive the same data. Angular handles the exchange between these siblings through the parent template.
